@@ -9,7 +9,7 @@ The repository contains two pipelines that share one Python package (`vlmsa`) an
 ```
             src/dataset_pipeline.py                        src/inference_pipeline.py
  synthetic scenes ─┐                                 ┌─> setup: tagging, split, alignment, embeddings, baselines
- public benchmarks ┴─> unified task file (TASKS_PATH) ┼─> Stage 1: SCoRE refinement of the context pools
+ public benchmarks ┴─> unified task file(TASKS_PATH) ┼─> Stage 1: SCoRE refinement of the context pools
                                                      ├─> Stage 2: combined context pools
                                                      └─> Stage 3: RAG evaluation of the target VLMs
 ```
