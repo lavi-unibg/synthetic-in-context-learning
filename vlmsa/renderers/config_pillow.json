@@ -1,0 +1,27 @@
+{
+  "canvas": {
+    "width": 512,
+    "height": 512,
+    "background_color": [248, 249, 250, 255]
+  },
+  "generation": {
+    "prefix": "vqa_scene_",
+    "min_objects_per_scene": 2,
+    "max_objects_per_scene": 4,
+    "max_offset": 10,
+    "overlap_margin": 15
+  },
+  "paths": {
+    "output_image_dir": "data/generated",
+    "output_scene_dir": "data/generated"
+  },
+  "colors": [
+    {"name": "red", "rgba": [230, 75, 60, 255]},
+    {"name": "blue", "rgba": [55, 125, 220, 255]},
+    {"name": "green", "rgba": [45, 180, 90, 255]},
+    {"name": "yellow", "rgba": [240, 180, 20, 255]},
+    {"name": "purple", "rgba": [140, 70, 210, 255]},
+    {"name": "orange", "rgba": [240, 140, 35, 255]},
+    {"name": "teal", "rgba": [32, 178, 170, 255]}
+  ]
+}

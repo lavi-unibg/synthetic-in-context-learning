@@ -1,0 +1,88 @@
+{
+    "dataset_eval": [
+        "EmbSpatial_test",
+        "SpatialMQA_test"
+    ],
+    "dataset_ctx": [
+        "clevr",
+        "blender",
+        "primitive",
+        "quickdraw",
+        [
+            "clevr",
+            "blender",
+            "primitive",
+            "quickdraw"
+        ]
+    ],
+    "output_dir": "data/output",
+    "NUM_RAG_EXAMPLES": 4,
+    "SCORE_MODE": "No-GT",
+    "SCORE_ITERATIONS": 4,
+    "SCORE_TEMPERATURE": 0.5,
+    "IMAGE_IN_CONTEXT": false,
+    "RETRIEVAL": "tags",
+    "REASONING": true,
+    "ALIGN_QUERY_CONTEXT": false,
+    "EVAL_TEMPERATURE": 0.0,
+    "RANDOM_SEED": 42,
+    "NESTED_K": false,
+    "REFINE_CHUNK_COMPLETIONS": 512,
+    "PARALLEL_SAMPLING": true,
+    "RESTART_PROVIDER_EACH_POOL": false,
+    "PROVIDER_RESTART_RSS_GIB": 0.0,
+    "models": {
+        "generative": [
+            "llava-hf/llava-v1.6-mistral-7b-hf",
+            "Qwen/Qwen2.5-VL-7B-Instruct",
+            "Qwen/Qwen2-VL-7B-Instruct",
+            "microsoft/Phi-3.5-vision-instruct"
+        ],
+        "cross_modal": [],
+        "support": [
+            "Qwen/Qwen2.5-14B-Instruct"
+        ]
+    },
+    "splits": {
+        "EmbSpatial": {
+            "mode": "ratio",
+            "ratios": [
+                0.6,
+                0.1,
+                0.3
+            ],
+            "group_by": [
+                "metadata.data_source",
+                "metadata.scene_id"
+            ]
+        },
+        "SpatialMQA": {
+            "mode": "original",
+            "field": "metadata.original_split",
+            "map": {
+                "train": "train",
+                "validation": "val",
+                "test": "test"
+            },
+            "group_by": [
+                "metadata.original_image"
+            ]
+        }
+    },
+    "embeddings": {
+        "directory": "data/samples/embeddings",
+        "text_model": "BAAI/bge-base-en-v1.5",
+        "image_model": "google/siglip-base-patch16-224",
+        "batch_size": 64
+    },
+    "images": {
+        "max_pixels": 200704,
+        "context_max_pixels": 112896,
+        "per_model": {
+            "microsoft/Phi-3.5-vision-instruct": {
+                "max_pixels": 451584,
+                "context_max_pixels": 451584
+            }
+        }
+    }
+}

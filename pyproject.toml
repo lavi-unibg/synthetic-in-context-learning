@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vlmsa"
+version = "0.1.0"
+description = "Spatial-reasoning MCQ tasks for VLMs and SCoRE (Spatial Consensus-based Rationale Extraction) inference pipeline"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+# Base dependencies: enough for the dataset pipeline.
+dependencies = [
+    "requests>=2.31.0",
+    "pillow>=10.0.0",
+    "python-dotenv>=1.0.0",
+    "ijson>=3.2.0",
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "tqdm>=4.66.0",
+    "huggingface-hub>=0.25.0",
+]
+
+[project.optional-dependencies]
+# Inference pipeline (HTTP backend, retrieval embeddings, model download).
+# vLLM 0.7.3 constrains transformers and requires the torch 2.5.1 family.
+inference = [
+    "openai>=1.0.0",
+    "transformers>=4.49.0,<5.0.0",
+    "torch==2.5.1",
+    "accelerate>=1.0.0",
+]
+# Local vLLM engine (Linux + NVIDIA GPU). Install together with "inference".
+vllm = [
+    "vllm==0.7.3",
+]
+# Download of the Objaverse 3D assets used by the Blender scenes (vlmsa/blender/download.py).
+blender = [
+    "objaverse>=0.1.7",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["vlmsa*"]

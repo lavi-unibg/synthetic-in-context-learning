@@ -1,0 +1,15 @@
+# Data and outputs
+/data/
+/log/
+/vlmsa/clevr/output/
+/vlmsa/clevr/image_generation/data/raw/
+
+# Local environment variables (see .env.example)
+.env
+
+# Python
+__pycache__/
+*.egg-info/
+build/
+/.venv/
+/.pytest_cache/

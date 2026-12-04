@@ -1,0 +1,19 @@
+{
+    "datasets": {
+        "primitive": false,
+        "quickdraw": false,
+        "blender": false,
+        "clevr": false,
+        "spatial_mqa": true,
+        "embspatial": true
+    },
+    "num_images": {
+        "primitive": 35,
+        "quickdraw": 51,
+        "blender": 75,
+        "clevr": 30
+    },
+    "spatial_mqa_max_tasks": null,
+    "embspatial_limit": null,
+    "seed": 42
+}
